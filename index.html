@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ACTIVA">
+  <meta name="description" content="ACTIVA: organiza tu rutina matutina de 60 minutos.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>ACTIVA · Tu rutina matutina</title>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><div><div class="eyebrow">TU RITUAL DE CADA MAÑANA</div><a class="brand" href="#" aria-label="ACTIVA">ACTIVA<span>.</span></a><p class="tagline">Una hora para despertar cuerpo y mente.</p></div><div class="duration"><span>DURACIÓN TOTAL</span><strong>60 <small>min</small></strong><em>3 actividades · 20 min cada una</em><button id="install-btn" class="install-btn" type="button" hidden>Instalar aplicación</button></div></header>
+
+    <main>
+      <section class="panel planner">
+        <div class="planner-heading"><div><h2>Tu rutina</h2><p>Selecciona tres actividades para organizar tu mañana.</p></div><span class="selected-count" id="selected-count">0 / 3 seleccionadas</span></div>
+        <div class="selected-routine" id="routine-slots"></div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <div class="planner-controls calendar-controls"><label for="plan-date">Planifica tu día</label><input id="plan-date" type="date"><button type="button" class="secondary-button" id="today-date">Hoy</button><button type="button" class="secondary-button" data-action="prev-date" aria-label="Día anterior">←</button><button type="button" class="secondary-button" data-action="next-date" aria-label="Día siguiente">→</button><button type="button" class="secondary-button" id="clear-selection">Vaciar selección</button><button type="button" class="main-button" id="start-routine" disabled>Iniciar rutina →</button></div>
+        <div class="week-strip" id="week-strip" aria-label="Resumen de planificación semanal"></div>
+        <p class="routine-status" id="routine-status">Selecciona tres actividades para completar tus 60 minutos.</p>
+      </section>
+
+      <section class="library">
+        <div class="library-head">
+          <div><div class="step-label">02 <span>·</span> BIBLIOTECA</div><h2>Elige tus actividades</h2><p class="section-subtitle">Selecciona hasta tres. Puedes combinarlas como quieras.</p></div>
+          <button type="button" class="add-button" id="add-activity">＋ Nueva actividad</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="activity-grid" id="activity-grid"></div>
+      </section>
+
+      <section class="panel timer-panel" id="timer-panel" hidden>
+        <div class="panel-heading"><div><div class="step-label">03 <span>·</span> EN CURSO</div><h2>Tu sesión ACTIVA</h2></div><button type="button" class="quiet-button" data-action="close-timer">Cerrar ×</button></div>
+        <div class="timer-layout">
+          <div><span class="timer-step" id="timer-step">BLOQUE 1 DE 3</span><h3 id="timer-activity">Actividad</h3><p id="timer-description"></p></div>
+          <div class="clock" id="timer-clock">20:00</div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="secondary-button" data-action="reset-timer">Reiniciar</button>
+          <button type="button" class="main-button" id="play-timer">Empezar <span>▶</span></button>
+          <button type="button" class="secondary-button" data-action="complete-block">Marcar actividad realizada ✓</button>
+        </div>
+      </section>
+
+      <section class="panel history-panel" id="history-section">
+        <div class="panel-heading"><div><div class="step-label">05 <span>·</span> SEGUIMIENTO</div><h2>Tu progreso</h2><p class="section-subtitle">Un registro de las actividades que vas completando.</p></div><button type="button" class="quiet-button" id="export-history">Exportar CSV ↓</button></div>
+        <div class="history-summary" id="history-summary"></div>
+        <div class="stats-category"><h3>Actividades por categoría</h3><p class="section-subtitle">Comparación de las actividades que has completado.</p><div id="category-stats"></div></div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <section class="reflection">
+        <div class="library-head">
+          <div><div class="step-label">04 <span>·</span> REFLEXIÓN</div><h2>¿Cómo te ha sentado?</h2><p class="section-subtitle">Una nota breve para cerrar tu rutina.</p></div>
+        </div>
+        <div class="reflection-box">
+          <textarea id="reflection" rows="3" placeholder="Hoy me siento…"></textarea>
+          <div class="reflection-footer"><span id="saved-note">Se guarda en este dispositivo.</span><button type="button" class="secondary-button" id="save-reflection">Guardar nota</button></div>
+        </div>
+        <div class="reflection-archive"><h3>Notas guardadas</h3><div id="reflection-list"></div></div>
+      </section>
+    </main>
+    <footer><span class="footer-brand">ACTIVA ✳</span><span>Pequeños comienzos, todos los días.</span></footer>
+  </div>
+
+  <dialog id="activity-dialog">
+    <form id="activity-form">
+      <div class="dialog-top"><div class="step-label">TU BIBLIOTECA</div><button type="button" class="quiet-button" data-action="close-dialog">×</button></div>
+      <h2>Añadir actividad</h2>
+      <label>Nombre<input id="new-name" maxlength="48" required placeholder="Ej. Modelado 3D"></label>
+      <label>Categoría<select id="new-category"><option>Física</option><option>Intelectual</option><option>Creativa</option><option>Entorno</option><option>Bienestar</option></select></label>
+      <label>Descripción<textarea id="new-description" rows="3" placeholder="Describe brevemente la actividad"></textarea></label>
+      <div class="dialog-buttons"><button type="button" class="secondary-button" data-action="close-dialog">Cancelar</button><button type="submit" class="main-button">Guardar actividad →</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
